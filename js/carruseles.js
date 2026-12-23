@@ -1,9 +1,9 @@
 /* ==========================================================================
    Sociedad de Fomento Villa San Luis — Carruseles
-   - Instalaciones (3 carruseles): en mobile/tablet fija título, descripción, fondo verde y degradé y desliza solo las imágenes; en desktop muestra un <article> por vez usando [hidden]
-   - Salón (solo mobile): las cards se deslizan con scroll-snap y las flechas avanzan de a una
-   - Galería: desktop muestra anterior / actual / siguiente; mobile y tablet solo la actual
-   Funciona con flechas, teclado (← →) y deslizando el dedo en pantallas táctiles.
+   - Instalaciones: carruseles de imágenes dentro de cada tarjeta
+   - Salón: galería con scroll-snap nativo en tablet y mobile
+   - Galería: desktop muestra anterior / actual / siguiente; mobile y tablet usan scroll-snap
+   Funciona con teclado (← →) y deslizando el dedo en pantallas táctiles.
    ========================================================================== */
 (function () {
   'use strict';
@@ -65,106 +65,44 @@
 
   /* ---------- Instalaciones ---------- */
   function iniciarInstalaciones(carrusel) {
-    var slides = Array.prototype.slice.call(carrusel.querySelectorAll('.info-instalaciones'));
-    var btnAnterior = carrusel.querySelector('.flecha-izq-carrusel');
-    var btnSiguiente = carrusel.querySelector('.flecha-der-carrusel');
-    if (slides.length < 2 || !btnAnterior || !btnSiguiente) { return; }
-
-    // En mobile/tablet: el encabezado (título y descripción), el fondo verde y el degradé
-    // quedan fijos; únicamente las imágenes se deslizan dentro de una pista horizontal.
-    if (window.matchMedia('(max-width: 1279px)').matches) {
-      var encabezadoFijo = document.createElement('div');
-      encabezadoFijo.className = 'encabezado-fijo-instalaciones';
-
-      var tituloFijo = document.createElement('h3');
-      tituloFijo.className = 'titulo-carrusel-instalaciones';
-
-      var descFija = document.createElement('p');
-      descFija.className = 'descripcion-carrusel-instalaciones';
-
-      encabezadoFijo.appendChild(tituloFijo);
-      encabezadoFijo.appendChild(descFija);
-
-      var zonaFotos = document.createElement('div');
-      zonaFotos.className = 'zona-fotos-instalaciones';
-
-      var pista = document.createElement('div');
-      pista.className = 'pista-imagenes-instalaciones';
-
-      var degradeFijo = document.createElement('span');
-      degradeFijo.className = 'degrade-fijo-instalaciones';
-      degradeFijo.setAttribute('aria-hidden', 'true');
-
-      var datosSlides = slides.map(function (slide) {
-        var t = slide.querySelector('.titulo-carrusel-instalaciones');
-        var d = slide.querySelector('.descripcion-carrusel-instalaciones');
-        var img = slide.querySelector('.img-instalaciones');
-        if (img) {
-          pista.appendChild(img);
-        }
-        return {
-          titulo: t ? t.textContent : '',
-          descripcion: d ? d.textContent : ''
-        };
-      });
-
-      zonaFotos.appendChild(pista);
-      zonaFotos.appendChild(degradeFijo);
-      zonaFotos.appendChild(btnAnterior);
-      zonaFotos.appendChild(btnSiguiente);
-
-      var totalFotos = pista.querySelectorAll('.img-instalaciones').length;
-      var actualScroll = 0;
-
-      function sincronizarTexto(indice) {
-        var idx = ((indice % datosSlides.length) + datosSlides.length) % datosSlides.length;
-        tituloFijo.textContent = datosSlides[idx].titulo;
-        descFija.textContent = datosSlides[idx].descripcion;
-      }
-
-      sincronizarTexto(0);
-
-      carrusel.appendChild(encabezadoFijo);
-      carrusel.appendChild(zonaFotos);
-
-      function pasoInstalaciones() { return pista.clientWidth; }
-
-      function irSlide(indice) {
-        actualScroll = (indice + totalFotos) % totalFotos;
-        sincronizarTexto(actualScroll);
-        var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        pista.scrollTo({ left: actualScroll * pasoInstalaciones(), behavior: reducir ? 'auto' : 'smooth' });
-      }
-
-      pista.addEventListener('scroll', function () {
-        var nuevoIdx = Math.round(pista.scrollLeft / Math.max(1, pasoInstalaciones()));
-        if (nuevoIdx !== actualScroll && nuevoIdx >= 0 && nuevoIdx < totalFotos) {
-          actualScroll = nuevoIdx;
-          sincronizarTexto(actualScroll);
-        }
-      }, { passive: true });
-
-      btnAnterior.addEventListener('click', function () { irSlide(actualScroll - 1); });
-      btnSiguiente.addEventListener('click', function () { irSlide(actualScroll + 1); });
-      carrusel.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { irSlide(actualScroll - 1); }
-        if (e.key === 'ArrowRight') { irSlide(actualScroll + 1); }
-      });
-      return;
-    }
-
+    var pista = carrusel.querySelector('.pista-imagenes-instalacion');
+    var imagenes = pista ? Array.prototype.slice.call(pista.querySelectorAll('.imagen-card-instalaciones')) : [];
+    var btnAnterior = carrusel.querySelector('.control-imagen-anterior');
+    var btnSiguiente = carrusel.querySelector('.control-imagen-siguiente');
     var actual = 0;
-    slides.forEach(function (s, i) { if (!s.hidden) { actual = i; } });
-    function mostrar(indice) {
-      actual = (indice + slides.length) % slides.length;
-      slides.forEach(function (s, i) { s.hidden = i !== actual; });
-      animarEntrada(slides[actual]);
+
+    if (!pista || imagenes.length < 2 || !btnAnterior || !btnSiguiente) { return; }
+
+    function irSlide(indice) {
+      actual = (indice + imagenes.length) % imagenes.length;
+      var left = actual * pista.clientWidth;
+      actualizarControles();
+      pista.scrollLeft = left;
     }
-    function anterior() { mostrar(actual - 1); }
-    function siguiente() { mostrar(actual + 1); }
-    btnAnterior.addEventListener('click', anterior);
-    btnSiguiente.addEventListener('click', siguiente);
-    agregarInteraccion(carrusel, anterior, siguiente);
+
+    function actualizarControles() {
+      btnAnterior.hidden = actual === 0;
+      btnSiguiente.hidden = actual === imagenes.length - 1;
+    }
+
+    pista.addEventListener('scroll', function () {
+      actual = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
+      actualizarControles();
+    }, { passive: true });
+
+    actualizarControles();
+    btnAnterior.addEventListener('click', function () { irSlide(actual - 1); });
+    btnSiguiente.addEventListener('click', function () { irSlide(actual + 1); });
+    carrusel.addEventListener('keydown', function (evento) {
+      if (evento.key === 'ArrowLeft') {
+        evento.preventDefault();
+        irSlide(actual - 1);
+      }
+      if (evento.key === 'ArrowRight') {
+        evento.preventDefault();
+        irSlide(actual + 1);
+      }
+    });
   }
 
   /* ---------- Galería ---------- */
@@ -173,29 +111,51 @@
     var items = Array.prototype.slice.call(carrusel.querySelectorAll('ul > li'));
     var btnAnterior = carrusel.querySelector('.flecha-izq-carrusel');
     var btnSiguiente = carrusel.querySelector('.flecha-der-carrusel');
-    if (items.length < 2 || !lista || !btnAnterior || !btnSiguiente) { return; }
+    if (items.length < 2 || !lista) { return; }
 
-    // En mobile la lista se desplaza de forma nativa y continua, con snap al soltar.
-    if (window.matchMedia('(max-width: 767px)').matches) {
+    // En mobile y tablet la lista se desplaza de forma nativa, con snap por imagen.
+    if (window.matchMedia('(max-width: 1279px)').matches) {
       var actualScroll = 0;
       items.forEach(function (item) { item.classList.remove('is-previa', 'is-siguiente'); });
-      function pasoGaleria() { return lista.clientWidth; }
+
+      function indiceMasCercano() {
+        var centroLista = lista.getBoundingClientRect().left + lista.clientWidth / 2;
+        var masCercano = 0;
+        var distanciaMinima = Infinity;
+        items.forEach(function (item, indice) {
+          var rect = item.getBoundingClientRect();
+          var distancia = Math.abs(rect.left + rect.width / 2 - centroLista);
+          if (distancia < distanciaMinima) {
+            distanciaMinima = distancia;
+            masCercano = indice;
+          }
+        });
+        return masCercano;
+      }
+
       function irImagen(indice) {
         actualScroll = (indice + items.length) % items.length;
         var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        lista.scrollTo({ left: actualScroll * pasoGaleria(), behavior: reducir ? 'auto' : 'smooth' });
+        var left = lista.scrollWidth - lista.clientWidth;
+        if (actualScroll < items.length - 1) {
+          var rectLista = lista.getBoundingClientRect();
+          var rectItem = items[actualScroll].getBoundingClientRect();
+          var paddingInicio = parseFloat(window.getComputedStyle(lista).paddingLeft) || 0;
+          left = lista.scrollLeft + rectItem.left - rectLista.left - paddingInicio;
+        }
+        lista.scrollTo({ left: left, behavior: reducir ? 'auto' : 'smooth' });
       }
       lista.addEventListener('scroll', function () {
-        actualScroll = Math.round(lista.scrollLeft / Math.max(1, pasoGaleria()));
+        actualScroll = indiceMasCercano();
       }, { passive: true });
-      btnAnterior.addEventListener('click', function () { irImagen(actualScroll - 1); });
-      btnSiguiente.addEventListener('click', function () { irImagen(actualScroll + 1); });
       carrusel.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { irImagen(actualScroll - 1); }
-        if (e.key === 'ArrowRight') { irImagen(actualScroll + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); irImagen(actualScroll - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); irImagen(actualScroll + 1); }
       });
       return;
     }
+
+    if (!btnAnterior || !btnSiguiente) { return; }
 
     var actual = 0;
     function render() {
@@ -207,6 +167,8 @@
         li.classList.toggle('is-previa', i === previa);
         li.classList.toggle('is-siguiente', i === siguiente);
       });
+      btnAnterior.hidden = actual === 0;
+      btnSiguiente.hidden = actual === n - 1;
       animarEntrada(items[actual]);
     }
     function ir(indice) { actual = (indice + items.length) % items.length; render(); }
@@ -216,45 +178,6 @@
     btnSiguiente.addEventListener('click', siguiente);
     agregarInteraccion(carrusel, anterior, siguiente);
     render();
-  }
-
-  /* ---------- Salón (solo mobile: en tablet/desktop las cards son una grilla) ---------- */
-  function iniciarSalon(carrusel) {
-    var pista = carrusel.querySelector('.contenedor-cards-salon');
-    var cards = pista ? Array.prototype.slice.call(pista.querySelectorAll('.card-salon')) : [];
-    var btnAnterior = carrusel.querySelector('.flecha-izq-carrusel');
-    var btnSiguiente = carrusel.querySelector('.flecha-der-carrusel');
-    if (cards.length < 2 || !btnAnterior || !btnSiguiente) { return; }
-
-    var actual = 0;
-
-    // Distancia entre el inicio de una card y la siguiente (ancho + gap)
-    function paso() {
-      var gap = parseFloat(window.getComputedStyle(pista).columnGap) || 0;
-      return cards[0].getBoundingClientRect().width + gap;
-    }
-
-    // Mantiene el índice sincronizado también cuando se desliza con el dedo
-    pista.addEventListener('scroll', function () {
-      actual = Math.round(pista.scrollLeft / paso());
-    }, { passive: true });
-
-    function ir(indice) {
-      var n = cards.length;
-      actual = (indice + n) % n; // circular
-      var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      pista.scrollTo({ left: actual * paso(), behavior: reducir ? 'auto' : 'smooth' });
-    }
-    function anterior() { ir(actual - 1); }
-    function siguiente() { ir(actual + 1); }
-
-    btnAnterior.addEventListener('click', anterior);
-    btnSiguiente.addEventListener('click', siguiente);
-
-    carrusel.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { anterior(); }
-      if (e.key === 'ArrowRight') { siguiente(); }
-    });
   }
 
     /* ---------- Montaje responsive ----------
@@ -292,7 +215,169 @@
     });
   }
 
-  montarResponsive('.carrusel-instalaciones', iniciarInstalaciones, ['(max-width: 1279px)']);
-  montarResponsive('.carrusel-galeria', iniciarGaleria, ['(max-width: 767px)']);
-  montarResponsive('.carrusel-salon', iniciarSalon, ['(max-width: 767px)']);
+  function iniciarModalSalon() {
+    var pista = document.querySelector('.contenedor-cards-salon');
+    var dialogo = document.querySelector('.modal-imagen-salon');
+    var imagenAmpliada = dialogo ? dialogo.querySelector('.imagen-ampliada-salon') : null;
+    var btnCerrar = dialogo ? dialogo.querySelector('.cerrar-modal-salon') : null;
+    var posicionScroll = null;
+
+    if (!pista || !dialogo || !imagenAmpliada || !btnCerrar || typeof dialogo.showModal !== 'function') { return; }
+
+    function restaurarScroll() {
+      if (posicionScroll) {
+        window.scrollTo(posicionScroll.x, posicionScroll.y);
+      }
+    }
+
+    function cerrarDialogo() {
+      dialogo.close();
+      restaurarScroll();
+    }
+
+    pista.addEventListener('click', function (evento) {
+      var enlace = evento.target.closest('.card-salon');
+      if (!enlace || !pista.contains(enlace)) { return; }
+
+      var imagen = enlace.querySelector('.img-card-salon');
+      if (!imagen) { return; }
+
+      evento.preventDefault();
+      posicionScroll = { x: window.scrollX, y: window.scrollY };
+      imagenAmpliada.src = enlace.href;
+      imagenAmpliada.alt = imagen.alt;
+      dialogo.showModal();
+      btnCerrar.focus({ preventScroll: true });
+      restaurarScroll();
+    });
+
+    btnCerrar.addEventListener('click', function () {
+      cerrarDialogo();
+    });
+
+    dialogo.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') {
+        evento.preventDefault();
+        cerrarDialogo();
+      }
+    });
+
+    dialogo.addEventListener('click', function (evento) {
+      if (evento.target === dialogo) { cerrarDialogo(); }
+    });
+
+    dialogo.addEventListener('close', function () {
+      restaurarScroll();
+      posicionScroll = null;
+      imagenAmpliada.removeAttribute('src');
+      imagenAmpliada.alt = '';
+    });
+  }
+
+  function animarIntroduccion() {
+    var seccion = document.querySelector('.seccion-introduccion');
+    var elementos = seccion ? Array.prototype.slice.call(seccion.querySelectorAll(
+      '.introduccion h2, .introduccion p, .media-introduccion .img-lateral-seccion, .media-introduccion .img-secundaria-introduccion'
+    )) : [];
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!seccion || !elementos.length || movimientoReducido || typeof window.IntersectionObserver !== 'function') { return; }
+
+    elementos.forEach(function (elemento) {
+      elemento.classList.add('elemento-scroll-pendiente');
+    });
+
+    var observer = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (entrada) { return entrada.isIntersecting; })) {
+        elementos.forEach(function (elemento) {
+          elemento.classList.add('elemento-scroll-visible');
+        });
+        observer.unobserve(seccion);
+      }
+    }, { threshold: 0.15 });
+
+    observer.observe(seccion);
+  }
+
+  function animarTitulosYDescripciones() {
+    var tarjetas = '.card-quienes-somos, .card-instalaciones';
+    var contenedoresTarjetas = tarjetas + ', .card-salon, .card-detalle-salon';
+    var elementos = Array.prototype.slice.call(document.querySelectorAll(
+      'main > section:not(.hero):not(.seccion-introduccion) h2, main > section:not(.hero):not(.seccion-introduccion) h3, main > section:not(.hero):not(.seccion-introduccion) p, ' +
+      tarjetas + ', main > section.seccion-salon .items-comodidades-salon'
+    )).filter(function (elemento) {
+      return elemento.matches(tarjetas) || !elemento.closest(contenedoresTarjetas);
+    });
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!elementos.length || movimientoReducido || typeof window.IntersectionObserver !== 'function') { return; }
+
+    elementos.forEach(function (elemento) {
+      elemento.classList.add('elemento-scroll-pendiente');
+    });
+
+    var observer = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) { return; }
+        entrada.target.classList.add('elemento-scroll-visible');
+        observer.unobserve(entrada.target);
+      });
+    }, { threshold: 0.15 });
+
+    elementos.forEach(function (elemento) { observer.observe(elemento); });
+  }
+
+  function animarTarjetasDeCarrusel(contenedorSelector, tarjetasSelector) {
+    var contenedor = document.querySelector(contenedorSelector);
+    var tarjetas = contenedor ? Array.prototype.slice.call(contenedor.querySelectorAll(tarjetasSelector)) : [];
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!contenedor || !tarjetas.length || movimientoReducido || typeof window.IntersectionObserver !== 'function') { return; }
+
+    tarjetas.forEach(function (tarjeta) {
+      tarjeta.classList.add('elemento-scroll-pendiente');
+    });
+
+    var observer = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (entrada) { return entrada.isIntersecting; })) {
+        tarjetas.forEach(function (tarjeta) {
+          tarjeta.classList.add('elemento-scroll-visible');
+        });
+        observer.unobserve(contenedor);
+      }
+    }, { threshold: 0.15 });
+
+    observer.observe(contenedor);
+  }
+
+  function animarCardsDetallesSalon() {
+    var seccion = document.querySelector('.seccion-detalles-salon');
+    var pista = seccion ? seccion.querySelector('.pista-cards-detalles-salon') : null;
+    var escritorio = window.matchMedia('(min-width: 1280px)').matches;
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!seccion || !pista || !escritorio || movimientoReducido || typeof window.IntersectionObserver !== 'function') { return; }
+
+    pista.classList.add('cards-salon-apiladas');
+
+    var observer = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (entrada) {
+        return entrada.isIntersecting && entrada.intersectionRatio >= 1;
+      })) {
+        pista.classList.add('cards-salon-reveladas');
+        observer.disconnect();
+      }
+    }, { threshold: 1 });
+
+    observer.observe(seccion);
+  }
+
+  document.querySelectorAll('.carrusel-imagenes-instalacion').forEach(iniciarInstalaciones);
+  montarResponsive('.carrusel-galeria', iniciarGaleria, ['(max-width: 1279px)']);
+  iniciarModalSalon();
+  animarIntroduccion();
+  animarTitulosYDescripciones();
+  animarTarjetasDeCarrusel('.carrusel-salon', '.card-salon');
+  animarTarjetasDeCarrusel('.carrusel-detalles-salon', '.card-detalle-salon');
+  animarCardsDetallesSalon();
 })();

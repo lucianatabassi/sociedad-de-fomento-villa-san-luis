@@ -19,6 +19,7 @@
 
   function alternar(abrir) {
     boton.setAttribute('aria-expanded', String(abrir));
+    document.body.classList.toggle('menu-abierto', abrir);
     if (icono) { icono.alt = abrir ? 'Cerrar menú' : 'Abrir menú'; }
   }
 

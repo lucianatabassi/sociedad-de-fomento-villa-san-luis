@@ -7,7 +7,7 @@
   <meta name="description" content="Conocé los espacios y actividades de la Sociedad de Fomento Villa San Luis: salón de eventos, instalaciones y más.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/carruseles.js" defer></script>
   <script src="js/menu.js" defer></script>
@@ -19,19 +19,19 @@
     <a href="#inicio" class="logo">
       <img src="img/logo.png" alt="Sociedad de Fomento Villa San Luis" width="120" height="48">
     </a>
-    <h1 class="titulo-navbar" id="titulo-navbar">Sociedad de Fomento <br/> Villa San Luis</h1>
+    <h1 class="titulo-navbar" id="titulo-navbar">Sociedad de Fomento Villa San Luis</h1>
     <nav class="nav-bar" aria-label="Navegación principal">
       <button class="icono-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
         <img src="img/icono-menu.svg" alt="Abrir menú" width="24" height="24">
       </button>
       <ul id="menu-principal" class="menu-hamburguesa">
         <li><a class="nav-link" href="#introduccion">Inicio</a></li>
-        <li><a class="nav-link" href="#quienes-somos">Quiénes somos</a></li>
+        <li><a class="nav-link" href="#quienes-somos">Sobre Nosotros</a></li>
         <li><a class="nav-link" href="#salon">Salón</a></li>
         <li><a class="nav-link" href="#instalaciones">Instalaciones</a></li>
         <li><a class="nav-link" href="#galeria">Galería</a></li>
         <li><a class="nav-link" href="#ubicacion">Ubicación</a></li>
-        <li><a class="boton-contacto" href="#contacto">Contacto</a></li>
+        <li><a class="boton-contacto" href="#contacto">CONTACTO</a></li>
       </ul>
     </nav>
   </header>
@@ -39,46 +39,85 @@
   <main>
 
     <!-- 2. HERO -->
-    <section class="hero" id="inicio" aria-labelledby="titulo-navbar">
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
       <img class="img-hero" src="img/hero.jpg" alt="Fachada de la Sociedad de Fomento Villa San Luis">
-      
+
+      <div class="hero-content">
+        <h2 id="titulo-hero" class="titulo-hero">UN ESPACIO DE ENCUENTRO PARA TODOS</h2>
+        <p class="subtitulo-hero">Orgullosos de nuestra comunidad</p>
+      </div>
+
       <div class="hero-bottom">
-        <a class="cta" href="#instalaciones">Conocé nuestros espacios</a>
-        <a class="flecha-scroll" href="#introduccion" aria-label="Ir a la siguiente sección">
-          <img src="img/flecha-abajo.svg" alt="" width="35" height="35">
+        <a class="cta-scroll" href="#introduccion">
+          <span>Conocé a la institución</span>
+          <img class="flecha-scroll" src="img/flecha-abajo.png" alt="" width="24" height="24">
         </a>
       </div>
     </section>
 
-    <!-- 3. INTRODUCCIÓN -->
+   <!-- 3. INTRODUCCIÓN -->
     <section class="seccion-introduccion" id="introduccion" aria-labelledby="titulo-introduccion">
       <div class="introduccion">
-        <h2 class="titulo-seccion" id="titulo-introduccion">UN ESPACIO DE <em>ENCUENTRO</em> PARA TODO EL BARRIO</h2>
+        <span class="eyebrow-seccion">Sobre nosotros</span>
+        <h2 class="titulo-seccion" id="titulo-introduccion">Un espacio de <em>encuentro</em> para todo el barrio</h2>
         <p class="descripcion-seccion">
           En la Sociedad de Fomento Villa San Luis promovemos el desarrollo a través de actividades deportivas, culturales y recreativas.
         </p>
         <p class="descripcion-seccion">
           Nuestras fiestas se han convertido en un espacio de encuentro y celebración para los vecinos de Florencio Varela. Cada festejo es una oportunidad para reunirnos, pasarla bien y disfrutar de esos momentos que hacen que nuestro espacio sea un lugar especial.
         </p>
+
+        <div class="historia-institucion">
+          <img class="calendario-icon" src="img/calendario-icon.png" alt="" width="28" height="28">
+          <p>
+            <strong>Desde 1952</strong>
+            <span>acompañando al barrio.</span>
+          </p>
+        </div>
+
+        <ul class="lista-pilares-introduccion">
+          <li class="pilar-introduccion">
+            <span class="circulo-icono-intro" aria-hidden="true">
+              <img class="comu-icon" src="img/comu-icon.png" alt="" width="28" height="28">
+            </span>
+            <span class="texto-icono-intro">Comunidad</span>
+          </li>
+          <li class="pilar-introduccion">
+            <span class="circulo-icono-intro" aria-hidden="true">
+              <img class="familia-icon" src="img/familia-icon.png" alt="" width="28" height="28">
+            </span>
+            <span class="texto-icono-intro">Familia</span>
+          </li>
+          <li class="pilar-introduccion">
+            <span class="circulo-icono-intro" aria-hidden="true">
+              <img class="deporte-icon" src="img/deporte-icon.png" alt="" width="28" height="28">
+            </span>
+            <span class="texto-icono-intro">Deporte</span>
+          </li>
+        </ul>
       </div>
-      <img class="img-lateral-seccion" src="img/introduccion.jpg" alt="Vecinos reunidos en la sociedad de fomento">
+
+      <div class="media-introduccion">
+        <img class="img-lateral-seccion" src="img/introduccion.jpg" alt="Vecinos reunidos en la sociedad de fomento">
+        <img class="img-secundaria-introduccion" src="img/galeria-4.jpg" alt="Encuentro y cena en el salón de la sociedad de fomento">
+      </div>
     </section>
 
     <!-- 4. QUIÉNES SOMOS -->
     <section class="seccion-quienes-somos" id="quienes-somos" aria-labelledby="titulo-quienes-somos">
       <div class="contenedor-quienes-somos">
         <article class="card-quienes-somos">
-          <span><img class="iconos-card-quienes-somos" src="img/icono-comunidad.png" alt="" width="60" height="60"></span>
+          <span class="fondo-iconos-quienes-somos"><img class="iconos-card-quienes-somos" src="img/icono-comunidad.png" alt="" width="60" height="60"></span>
           <h3 class="titulo-card-quienes-somos">QUIÉNES SOMOS</h3>
           <p class="texto-card-quienes-somos">Una gran familia formada por vecinos, voluntarios y colaboradores que aportan su tiempo y esfuerzo para hacer crecer la institución.</p>
         </article>
         <article class="card-quienes-somos">
-          <span><img class="iconos-card-quienes-somos" src="img/icono-compromiso.png" alt="" width="60" height="60"></span>
+          <span class="fondo-iconos-quienes-somos"><img class="iconos-card-quienes-somos" src="img/icono-compromiso.png" alt="" width="60" height="60"></span>
           <h3 class="titulo-card-quienes-somos">NUESTRO COMPROMISO</h3>
           <p class="texto-card-quienes-somos">Seguir creciendo como institución y ofrecer un espacio de encuentro y participación para todos los vecinos</p>
         </article>
         <article class="card-quienes-somos">
-          <span><img class="iconos-card-quienes-somos" src="img/icono-sumate.png" alt="" width="60" height="60"></span>
+          <span class="fondo-iconos-quienes-somos"><img class="iconos-card-quienes-somos" src="img/icono-sumate.png" alt="" width="60" height="60"></span>
           <h3 class="titulo-card-quienes-somos">SUMATE</h3>
           <p class="texto-card-quienes-somos">Siempre estamos abiertos a recibir nuevas ideas y sumar propuestas que aporten al crecimiento del club y del barrio. ¡Tu iniciativa es más que bienvenida!</p>
         </article>
@@ -88,155 +127,188 @@
     <!-- 5. SALÓN DE EVENTOS -->
     <section class="seccion-salon" id="salon" aria-labelledby="titulo-salon">
       <div class="heading-secciones">
-        <h2 class="titulo-seccion" id="titulo-salon">NUESTRO SALÓN DE EVENTOS</h2>
-        <p class="descripcion-seccion">Contamos con un amplio salón de 50 × 30 metros, ideal para realizar todo tipo de eventos y celebraciones. El espacio se encuentra disponible para alquiler.</p>
+        <div class="encabezado-titulos-salon">
+          <span class="eyebrow-seccion">ENCUENTROS Y CELEBRACIONES</span>
+          <h2 class="titulo-seccion" id="titulo-salon">Nuestro salón de eventos</h2>
+        </div>
+        <p class="descripcion-seccion">Contamos con un amplio salón de 50 × 30 metros, ideal para realizar todo tipo de eventos y celebraciones. <br/> El espacio se encuentra disponible para alquiler.</p>
       </div>
 
       <ul class="contenedor-comodidades">
         <li class="items-comodidades-salon">
-          <img class="iconos-salon" src="img/icono-clima.png" alt="" width="32" height="32">
-          <div>
-            <h3 class="titulo-comodidades-salon">CLIMATIZACIÓN</h3>
-            <p class="texto-comodidades-salon">Aire acondicionado frío/calor</p>
-          </div>
-        </li>
-         <li class="items-comodidades-salon">
-          <img class="iconos-salon" src="img/icono-cocina.png" alt="" width="32" height="32">
-          <div>
-            <h3 class="titulo-comodidades-salon">COCINA EQUIPADA</h3>
-            <p class="texto-comodidades-salon">Horno pizzero, cocina 4 hornallas, 3 mesadas y congelador.</p>
-          </div>
+          <img class="iconos-salon" src="img/icono-clima.png" alt="" width="16" height="16">
+          <span class="texto-chip-salon">Ambiente climatizado</span>
         </li>
         <li class="items-comodidades-salon">
-          <img class="iconos-salon" src="img/icono-mobiliario.png" alt="" width="32" height="32">
-          <div>
-            <h3 class="titulo-comodidades-salon">MOBILIARIO</h3>
-            <p class="texto-comodidades-salon">Mesas y sillas incluidas</p>
-          </div>
+          <img class="iconos-salon" src="img/icono-cocina.png" alt="" width="16" height="16">
+          <span class="texto-chip-salon">Cocina equipada</span>
         </li>
         <li class="items-comodidades-salon">
-          <img class="iconos-salon" src="img/icono-escenario.png" alt="" width="32" height="32">
-          <div>
-            <h3 class="titulo-comodidades-salon">ESCENARIO</h3>
-            <p class="texto-comodidades-salon">Shows, charlas y presentaciones musicales.</p>
-          </div>
+          <img class="iconos-salon" src="img/icono-mobiliario.png" alt="" width="16" height="16">
+          <span class="texto-chip-salon">Mesas y sillas</span>
         </li>
-       
-        
+        <li class="items-comodidades-salon">
+          <img class="iconos-salon" src="img/icono-parrilla.png" alt="" width="16" height="16">
+          <span class="texto-chip-salon">Parrilla</span>
+        </li>
+        <li class="items-comodidades-salon">
+          <img class="iconos-salon" src="img/icono-escenario.png" alt="" width="16" height="16">
+          <span class="texto-chip-salon">Escenario</span>
+        </li>
+        <li class="items-comodidades-salon">
+          <img class="iconos-salon" src="img/icono-estacionamiento.png" alt="" width="16" height="16">
+          <span class="texto-chip-salon">Estacionamiento</span>
+        </li>
       </ul>
 
       <div class="carrusel-salon" role="region" aria-roledescription="carrusel" aria-label="Espacios del salón">
-        <button class="flecha-izq-carrusel" type="button" aria-label="Anterior"><img src="img/flecha-der.png" alt="" width="50" height="50"></button>
         <div class="contenedor-cards-salon">
-          <article class="card-salon">
-            <img class="img-card-salon" src="img/img-cocina.jpg" alt="Cocina del salón">
-            <h3 class="titulo-card-salon">COCINA</h3>
+          <a class="card-salon" href="img/salon1.jpg">
+            <img class="img-card-salon" src="img/salon1.jpg" alt="Vista 1 del salón de eventos" loading="lazy" decoding="async">
+          </a>
+          <a class="card-salon" href="img/salon2.jpg">
+            <img class="img-card-salon" src="img/salon2.jpg" alt="Vista 2 del salón de eventos" loading="lazy" decoding="async">
+          </a>
+          <a class="card-salon" href="img/salon3.jpg">
+            <img class="img-card-salon" src="img/salon3.jpg" alt="Vista 3 del salón de eventos" loading="lazy" decoding="async">
+          </a>
+          <a class="card-salon" href="img/salon4.jpg">
+            <img class="img-card-salon" src="img/salon4.jpg" alt="Vista 4 del salón de eventos" loading="lazy" decoding="async">
+          </a>
+          <a class="card-salon" href="img/salon5.jpg">
+            <img class="img-card-salon" src="img/salon5.jpg" alt="Vista 5 del salón de eventos" loading="lazy" decoding="async">
+          </a>
+          <a class="card-salon" href="img/salon6.jpg">
+            <img class="img-card-salon" src="img/salon6.jpg" alt="Vista 6 del salón de eventos" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <p class="instruccion-desliza-salon">Desliza para ver más</p>
+        <dialog class="modal-imagen-salon" aria-label="Imagen ampliada del salón">
+          <button class="cerrar-modal-salon" type="button" aria-label="Cerrar imagen">&times;</button>
+          <img class="imagen-ampliada-salon" alt="">
+        </dialog>
+      </div>
+    </section>
+
+    <section class="seccion-detalles-salon" aria-label="Servicios y espacios del salón">
+      <div class="carrusel-detalles-salon" role="region" aria-roledescription="carrusel" aria-label="Comodidades del salón">
+        <div class="pista-cards-detalles-salon">
+          <article class="card-detalle-salon">
+            <img src="img/img-cocina.jpg" alt="Cocina equipada del salón" loading="lazy" decoding="async">
+            <span class="etiqueta-detalle-salon">Cocina</span>
+            <p>Equipada con horno pizzero, cocina 4 hornallas, 3 mesadas y congelador.</p>
           </article>
-          <article class="card-salon">
-            <img class="img-card-salon" src="img/img-parrila.jpg" alt="Parrilla del salón">
-            <h3 class="titulo-card-salon">PARRILLA</h3>
+          <article class="card-detalle-salon">
+            <img src="img/img-parrila.jpg" alt="Parrilla del salón" loading="lazy" decoding="async">
+            <span class="etiqueta-detalle-salon">Parrilla</span>
+            <p>Ideal para disfrutar de asados y encuentros.</p>
           </article>
-          <article class="card-salon">
-            <img class="img-card-salon" src="img/img-baños.png" alt="Baños del salón">
-            <h3 class="titulo-card-salon">BAÑOS</h3>
+          <article class="card-detalle-salon">
+            <img src="img/img-baños.png" alt="Baños del salón" loading="lazy" decoding="async">
+            <span class="etiqueta-detalle-salon">Baños</span>
+            <p>Femeninos, masculinos y para personas con discapacidad.</p>
           </article>
-          <article class="card-salon">
-            <img class="img-card-salon" src="img/img-escenario.jpg" alt="Escenario del salón">
-            <h3 class="titulo-card-salon">ESCENARIO</h3>
+          <article class="card-detalle-salon">
+            <img src="img/img-escenario.jpg" alt="Escenario del salón" loading="lazy" decoding="async">
+            <span class="etiqueta-detalle-salon">Escenario</span>
+            <p>Versátil y equipado para todo tipo de eventos.</p>
           </article>
         </div>
-        <button class="flecha-der-carrusel" type="button" aria-label="Siguiente"><img src="img/flecha-izq.png" alt="" width="50" height="50"></button>
       </div>
     </section>
 
     <!-- 6. INSTALACIONES -->
     <section class="seccion-instalaciones" id="instalaciones" aria-labelledby="titulo-instalaciones">
       <div class="heading-secciones">
+        <p class="eyebrow-seccion">Espacios para disfrutar</p>
         <h2 class="titulo-seccion" id="titulo-instalaciones">Nuestras instalaciones</h2>
       </div>
 
-      <!-- Carrusel 1 -->
-      <div class="carrusel-instalaciones" role="region" aria-roledescription="carrusel" aria-label="Cancha de fútbol 11">
-        <button class="flecha-izq-carrusel" type="button" aria-label="Anterior"><img src="img/flecha-der.png" alt="" width="50" height="50"></button>
-        <article class="info-instalaciones">
-          <img class="img-instalaciones" src="img/cancha-1.jpg" alt="Cancha de fútbol 11">
-          <span class="degrade-instalaciones" aria-hidden="true"></span>
-          <div class="texto-instalaciones">
-            <h3 class="titulo-carrusel-instalaciones">Cancha de fútbol 11</h3>
-            <p class="descripcion-carrusel-instalaciones">Cancha al aire libre. Ideal para torneos y alquileres particulares.</p>
+      <div class="grid-instalaciones">
+        <article class="card-instalaciones">
+          <div class="carrusel-imagenes-instalacion" role="region" aria-roledescription="carrusel" aria-label="Imágenes de la cancha de fútbol 11">
+            <div class="pista-imagenes-instalacion" tabindex="0">
+              <img class="imagen-card-instalaciones" src="img/cancha-1.jpg" alt="Cancha de fútbol 11 al aire libre" loading="lazy" decoding="async">
+              <img class="imagen-card-instalaciones" src="img/cancha-2.jpg" alt="Otra vista de la cancha de fútbol 11" loading="lazy" decoding="async">
+            </div>
+            <button class="control-imagen-instalacion control-imagen-anterior" type="button" aria-label="Ver imagen anterior de la cancha de fútbol 11">
+              <img src="img/flecha-der.png" alt="" width="16" height="16">
+            </button>
+            <button class="control-imagen-instalacion control-imagen-siguiente" type="button" aria-label="Ver imagen siguiente de la cancha de fútbol 11">
+              <img src="img/flecha-izq.png" alt="" width="16" height="16">
+            </button>
+          </div>
+
+          <div class="contenido-card-instalaciones">
+            <h3 class="titulo-card-instalaciones">Cancha de fútbol 11</h3>
+            <p class="descripcion-card-instalaciones">Cancha al aire libre. Ideal para torneos y alquileres particulares.</p>
+            <ul class="lista-servicios-instalacion">
+              <li>Iluminación</li>
+              <li>Alquiler por hora</li>
+              <li>Vestuarios</li>
+            </ul>
           </div>
         </article>
-        <article class="info-instalaciones" hidden>
-          <img class="img-instalaciones" src="img/cancha-2.jpg" alt="Cancha de fútbol 11 vista desde el costado">
-          <span class="degrade-instalaciones" aria-hidden="true"></span>
-           <div class="texto-instalaciones">
-             <h3 class="titulo-carrusel-instalaciones">Cancha de fútbol 11</h3>
-          <p class="descripcion-carrusel-instalaciones">Cancha al aire libre. Ideal para torneos y alquileres particulares.</p>
 
+        <article class="card-instalaciones">
+          <div class="carrusel-imagenes-instalacion" role="region" aria-roledescription="carrusel" aria-label="Imágenes del espacio techado multipropósito">
+            <div class="pista-imagenes-instalacion" tabindex="0">
+              <img class="imagen-card-instalaciones" src="img/techado-1.png" alt="Vista interior del espacio techado multipropósito" loading="lazy" decoding="async">
+              <img class="imagen-card-instalaciones" src="img/techado-2.jpg" alt="Otra vista del espacio techado multipropósito" loading="lazy" decoding="async">
+            </div>
+            <button class="control-imagen-instalacion control-imagen-anterior" type="button" aria-label="Ver imagen anterior del espacio techado multipropósito">
+              <img src="img/flecha-der.png" alt="" width="16" height="16">
+            </button>
+            <button class="control-imagen-instalacion control-imagen-siguiente" type="button" aria-label="Ver imagen siguiente del espacio techado multipropósito">
+              <img src="img/flecha-izq.png" alt="" width="16" height="16">
+            </button>
           </div>
-         
-        </article>
-        <button class="flecha-der-carrusel" type="button" aria-label="Siguiente"><img src="img/flecha-izq.png" alt="" width="50" height="50"></button>
-      </div>
 
-      <!-- Carrusel 2 -->
-      <div class="carrusel-instalaciones carrusel-derecho" role="region" aria-roledescription="carrusel" aria-label="Espacio techado multipropósito">
-        <button class="flecha-izq-carrusel" type="button" aria-label="Anterior"><img src="img/flecha-der.png" alt="" width="50" height="50"></button>
-        <article class="info-instalaciones">
-          <img class="img-instalaciones" src="img/techado-1.png" alt="Espacio techado multipropósito">
-          <span class="degrade-instalaciones" aria-hidden="true"></span>
-           <div class="texto-instalaciones">
-            <h3 class="titulo-carrusel-instalaciones">Espacio techado multipropósito</h3>
-          <p class="descripcion-carrusel-instalaciones">Espacio techado para fútbol 6, handball, hockey y patinaje. Con excelente iluminación y baños (femeninos, masculinos y para discapacitados).</p>
+          <div class="contenido-card-instalaciones">
+            <h3 class="titulo-card-instalaciones">Espacio techado multipropósito</h3>
+            <p class="descripcion-card-instalaciones">Espacio techado para fútbol 6, handball, hockey y patinaje.</p>
+            <ul class="lista-servicios-instalacion">
+              <li>Iluminación</li>
+              <li>Baños femeninos y masculinos</li>
+              <li>Baños para discapacitados</li>
+            </ul>
           </div>
-          
         </article>
-        <article class="info-instalaciones" hidden>
-          <img class="img-instalaciones" src="img/techado-2.jpg" alt="Espacio techado multipropósito, otra vista">
-          <span class="degrade-instalaciones" aria-hidden="true"></span>
 
-          <div class="texto-instalaciones">
-            <h3 class="titulo-carrusel-instalaciones">Espacio techado multipropósito</h3>
-          <p class="descripcion-carrusel-instalaciones">Espacio techado para fútbol 6, handball, hockey y patinaje. Con excelente iluminación y baños (femeninos, masculinos y para discapacitados).</p>
-            
+        <article class="card-instalaciones">
+          <div class="carrusel-imagenes-instalacion" role="region" aria-roledescription="carrusel" aria-label="Imágenes del parque">
+            <div class="pista-imagenes-instalacion" tabindex="0">
+              <img class="imagen-card-instalaciones" src="img/parque-1.jpg" alt="Parque de la sociedad de fomento" loading="lazy" decoding="async">
+              <img class="imagen-card-instalaciones" src="img/parque-2.jpg" alt="Otra vista del parque de la sociedad de fomento" loading="lazy" decoding="async">
+            </div>
+            <button class="control-imagen-instalacion control-imagen-anterior" type="button" aria-label="Ver imagen anterior del parque">
+              <img src="img/flecha-der.png" alt="" width="16" height="16">
+            </button>
+            <button class="control-imagen-instalacion control-imagen-siguiente" type="button" aria-label="Ver imagen siguiente del parque">
+              <img src="img/flecha-izq.png" alt="" width="16" height="16">
+            </button>
           </div>
-          
-        </article>
-        <button class="flecha-der-carrusel" type="button" aria-label="Siguiente"><img src="img/flecha-izq.png" alt="" width="50" height="50"></button>
-      </div>
 
-      <!-- Carrusel 3 -->
-      <div class="carrusel-instalaciones" role="region" aria-roledescription="carrusel" aria-label="Parque">
-        <button class="flecha-izq-carrusel" type="button" aria-label="Anterior"><img src="img/flecha-der.png" alt="" width="50" height="50"></button>
-        <article class="info-instalaciones">
-          <img class="img-instalaciones" src="img/parque-1.jpg" alt="Parque de la sociedad de fomento">
-          <span class="degrade-instalaciones" aria-hidden="true"></span>
-           <div class="texto-instalaciones">
-            <h3 class="titulo-carrusel-instalaciones">Parque</h3>
-          <p class="descripcion-carrusel-instalaciones">Contamos con un gran parque y una plaza para realizar actividades al aire libre.</p>
-
-           </div>
-          
+          <div class="contenido-card-instalaciones">
+            <h3 class="titulo-card-instalaciones">Parque</h3>
+            <p class="descripcion-card-instalaciones">Contamos con un gran parque y una plaza para realizar actividades al aire libre.</p>
+            <ul class="lista-servicios-instalacion">
+              <li>Iluminación</li>
+              <li>Bancos</li>
+              <li>Juegos para niños</li>
+            </ul>
+          </div>
         </article>
-        <article class="info-instalaciones" hidden>
-          <img class="img-instalaciones" src="img/parque-2.jpg" alt="Parque de la sociedad de fomento">
-          <span class="degrade-instalaciones" aria-hidden="true"></span>
-           <div class="texto-instalaciones">
-            <h3 class="titulo-carrusel-instalaciones">Parque</h3>
-          <p class="descripcion-carrusel-instalaciones">Contamos con un gran parque y una plaza para realizar actividades al aire libre.</p>
-           </div>
-          
-        </article>
-        <button class="flecha-der-carrusel" type="button" aria-label="Siguiente"><img src="img/flecha-izq.png" alt="" width="50" height="50"></button>
       </div>
     </section>
 
     <!-- 7. GALERÍA -->
     <section class="seccion-galeria" id="galeria" aria-labelledby="titulo-galeria">
       <div class="heading-secciones">
-        <h2 class="titulo-seccion" id="titulo-galeria">Galería</h2>
+        <p class="eyebrow-seccion">Momentos</p>
+        <h2 class="titulo-seccion" id="titulo-galeria">Galería de imágenes</h2>
       </div>
-      <div class="carrusel-galeria" role="region" aria-roledescription="carrusel" aria-label="Galería de imágenes">
+      <div class="carrusel-galeria" role="region" aria-roledescription="carrusel" aria-label="Galería de imágenes" tabindex="0">
         <button class="flecha-izq-carrusel" type="button" aria-label="Anterior"><img src="img/flecha-der.png" alt="" width="50" height="50"></button>
         <ul>
           <li class="is-activa"><img class="img-galeria" src="img/galeria-1.jpg" alt="Festejo de recibida"></li>
@@ -250,15 +322,19 @@
         </ul>
         <button class="flecha-der-carrusel" type="button" aria-label="Siguiente"><img src="img/flecha-izq.png" alt="" width="50" height="50"></button>
       </div>
+      <p class="instruccion-desliza-galeria">Desliza para ver más</p>
     </section>
 
     <!-- 8. UBICACIÓN -->
     <section class="seccion-ubicacion" id="ubicacion" aria-labelledby="titulo-ubicacion">
       <div class="heading-secciones">
+        <p class="eyebrow-seccion">¿Dónde estamos?</p>
         <h2 class="titulo-seccion" id="titulo-ubicacion">Ubicación</h2>
         <p class="descripcion-seccion">Estamos ubicados en Villa San Luis, Florencio Varela, Buenos Aires. Sobre Av. Los Inmigrantes (Calle 1314), entre 1387 y 1379.</p>
       </div>
-      <iframe title="Mapa con la ubicación de la Sociedad de Fomento Villa San Luis" src="https://www.google.com/maps/embed?pb=!4v1795793139935!6m8!1m7!1sFeMvIKIMPmQKIlGHdJoBHA!2m2!1d-34.84145244477204!2d-58.2433746080773!3f146.67!4f5.439999999999998!5f0.4000000000000002" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="mapa-ubicacion">
+        <iframe title="Mapa con la ubicación de la Sociedad de Fomento Villa San Luis" src="https://www.google.com/maps/embed?pb=!4v1795793139935!6m8!1m7!1sFeMvIKIMPmQKIlGHdJoBHA!2m2!1d-34.84145244477204!2d-58.2433746080773!3f146.67!4f5.439999999999998!5f0.4000000000000002" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
     </section>
 
    <!-- 9. FORMULARIO -->
