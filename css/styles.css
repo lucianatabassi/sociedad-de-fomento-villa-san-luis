@@ -7,9 +7,11 @@
   --color-texto-principal: #2A1207;
   --color-texto-variante1: #54382D;
   --color-texto-variante2: #80685F;
-  --color-boton-hover: #74B9F5;
+  --color-boton-hover: #4592D4;
   --color-whatsapp: #43A047;
   --color-instagram: #8F3D46;
+  --color-control-carrusel: rgba(128, 104, 95, 0.6);
+  --color-control-carrusel-salon: rgba(110, 30, 38, 0.3);
   --color-neutro: #DFDFDF;
   --color-fondo: #EBEBE0;
   --color-fondo-salon: linear-gradient(135deg, #6E1E26 0%, #361110 39%, #2A1207 58%, #0A0808 100%);
@@ -35,7 +37,7 @@
   --texto-cards-sm: 16px;
   --texto-cards-md: 18px;
   --texto-cards-desktop: 20px;
-  --titulo-card-instalaciones-sm: 16px;
+  --titulo-card-instalaciones-sm: 18px;
   --titulo-card-instalaciones-md: 18px;
   --titulo-card-instalaciones-desktop: 24px;
   --texto-card-instalaciones-sm: 14px;
@@ -992,13 +994,6 @@ main > section.seccion-salon .card-salon:focus-visible .img-card-salon {
   transform: scale(1.04);
 }
 
-main > section.seccion-salon .instruccion-desliza-salon {
-  margin-top: var(--espacio-texto-desliza-salon);
-  color: var(--color-neutro);
-  font-size: var(--texto-secundario);
-  text-align: center;
-}
-
 main > section.seccion-salon .modal-imagen-salon {
   position: fixed;
   inset: 0;
@@ -1109,6 +1104,56 @@ main > section.seccion-detalles-salon .card-detalle-salon {
   transition: opacity 0.55s ease, translate 0.55s cubic-bezier(0.2, 0.75, 0.25, 1), transform 220ms ease, box-shadow 220ms ease;
 }
 
+.controles-carrusel {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .controles-carrusel {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .boton-control-carrusel {
+    display: grid;
+    width: 50px;
+    height: 35px;
+    flex: 0 0 50px;
+    place-items: center;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-control-carrusel);
+    cursor: pointer;
+    transition: filter 180ms ease, transform 180ms ease;
+  }
+
+  .boton-control-carrusel img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .boton-control-carrusel:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 3px;
+  }
+
+  .boton-control-carrusel:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .controles-carrusel-salon .boton-control-carrusel {
+    border: 1px solid var(--color-primario);
+    background: var(--color-control-carrusel-salon);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   main > section.seccion-detalles-salon .card-detalle-salon:hover {
     box-shadow: 0 12px 24px rgba(42, 18, 7, 0.12);
@@ -1173,11 +1218,26 @@ main > section.seccion-detalles-salon .card-detalle-salon > p {
   }
 
   main > section.seccion-detalles-salon .pista-cards-detalles-salon {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    display: flex;
+    gap: var(--espacio-imagenes-salon);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main > section.seccion-detalles-salon .pista-cards-detalles-salon::-webkit-scrollbar {
+    display: none;
   }
 
   main > section.seccion-detalles-salon .card-detalle-salon {
-    grid-column: span 4;
+    grid-column: auto;
+    flex: 0 0 calc((100% - var(--espacio-imagenes-salon)) / 2);
+    scroll-snap-align: start;
+  }
+
+  main > section.seccion-detalles-salon .card-detalle-salon:last-child {
+    scroll-snap-align: end;
   }
 
   main > section.seccion-detalles-salon .card-detalle-salon > p {
@@ -1501,13 +1561,6 @@ main > section.seccion-galeria .img-galeria {
   object-fit: cover;
   border-radius: 8px;
   background-color: var(--color-neutro);
-}
-
-main > section.seccion-galeria .instruccion-desliza-galeria {
-  margin-top: var(--espacio-texto-desliza-salon);
-  color: var(--color-texto-variante1);
-  font-size: var(--texto-secundario);
-  text-align: center;
 }
 
 /* ---------- Sección Ubicación ---------- */
@@ -1928,10 +1981,6 @@ main > section.seccion-formulario button[type="submit"]:hover {
     flex: 0 0 100%;
   }
 
-  main > section.seccion-salon .instruccion-desliza-salon {
-    display: block;
-  }
-
   main > section.seccion-salon .modal-imagen-salon {
     padding: 56px 48px 16px;
   }
@@ -2237,14 +2286,6 @@ main > section.seccion-formulario button[type="submit"]:hover {
   main > section.seccion-salon .card-salon:nth-child(6) {
     grid-column: 7 / span 6;
     grid-row: 2 / span 2;
-  }
-
-  main > section.seccion-salon .instruccion-desliza-salon {
-    display: none;
-  }
-
-  main > section.seccion-galeria .instruccion-desliza-galeria {
-    display: none;
   }
 
   main > section.seccion-detalles-salon {
