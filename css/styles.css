@@ -1012,6 +1012,7 @@ main > section.seccion-salon .modal-imagen-salon {
   overflow: visible;
   border: 0;
   background: transparent;
+  touch-action: pan-y;
 }
 
 main > section.seccion-salon .modal-imagen-salon:not([open]) {
