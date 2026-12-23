@@ -220,9 +220,14 @@
     var dialogo = document.querySelector('.modal-imagen-salon');
     var imagenAmpliada = dialogo ? dialogo.querySelector('.imagen-ampliada-salon') : null;
     var btnCerrar = dialogo ? dialogo.querySelector('.cerrar-modal-salon') : null;
+    var btnAnterior = dialogo ? dialogo.querySelector('.imagen-modal-anterior') : null;
+    var btnSiguiente = dialogo ? dialogo.querySelector('.imagen-modal-siguiente') : null;
+    var imagenesActuales = [];
+    var indiceActual = 0;
     var posicionScroll = null;
 
-    if (!pista || !dialogo || !imagenAmpliada || !btnCerrar || typeof dialogo.showModal !== 'function') { return; }
+    if (!pista || !dialogo || !imagenAmpliada || !btnCerrar || !btnAnterior || !btnSiguiente ||
+        typeof dialogo.showModal !== 'function') { return; }
 
     function restaurarScroll() {
       if (posicionScroll) {
@@ -230,36 +235,115 @@
       }
     }
 
-    function cerrarDialogo() {
-      dialogo.close();
-      restaurarScroll();
+    function actualizarImagen() {
+      var imagen = imagenesActuales[indiceActual];
+      imagenAmpliada.src = imagen.currentSrc || imagen.src;
+      imagenAmpliada.alt = imagen.alt;
+      btnAnterior.hidden = imagenesActuales.length < 2;
+      btnSiguiente.hidden = imagenesActuales.length < 2;
+      animarEntrada(imagenAmpliada);
     }
 
-    pista.addEventListener('click', function (evento) {
-      var enlace = evento.target.closest('.card-salon');
-      if (!enlace || !pista.contains(enlace)) { return; }
+    function irImagen(indice) {
+      indiceActual = (indice + imagenesActuales.length) % imagenesActuales.length;
+      actualizarImagen();
+    }
 
-      var imagen = enlace.querySelector('.img-card-salon');
-      if (!imagen) { return; }
+    function anterior() { irImagen(indiceActual - 1); }
+    function siguiente() { irImagen(indiceActual + 1); }
 
-      evento.preventDefault();
+    function grupoDeImagen(imagen) {
+      var cardSalon = imagen.closest('.card-salon');
+      if (cardSalon) {
+        return {
+          imagenes: Array.prototype.slice.call(pista.querySelectorAll('.card-salon img')),
+          indice: Array.prototype.indexOf.call(pista.querySelectorAll('.card-salon img'), imagen)
+        };
+      }
+
+      var pistaInstalacion = imagen.closest('.pista-imagenes-instalacion');
+      if (pistaInstalacion) {
+        var imagenesInstalacion = Array.prototype.slice.call(pistaInstalacion.querySelectorAll('.imagen-card-instalaciones'));
+        return { imagenes: imagenesInstalacion, indice: imagenesInstalacion.indexOf(imagen) };
+      }
+
+      var galeria = imagen.closest('.seccion-galeria');
+      if (galeria) {
+        var imagenesGaleria = Array.prototype.slice.call(galeria.querySelectorAll('.img-galeria'));
+        return { imagenes: imagenesGaleria, indice: imagenesGaleria.indexOf(imagen) };
+      }
+
+      var mediaIntroduccion = imagen.closest('.media-introduccion');
+      if (mediaIntroduccion) {
+        var imagenesIntroduccion = Array.prototype.slice.call(mediaIntroduccion.querySelectorAll('img'));
+        return { imagenes: imagenesIntroduccion, indice: imagenesIntroduccion.indexOf(imagen) };
+      }
+
+      return { imagenes: [imagen], indice: 0 };
+    }
+
+    function abrirImagen(imagen) {
+      var grupo = grupoDeImagen(imagen);
+      if (grupo.indice < 0 || !grupo.imagenes.length) { return; }
+
+      imagenesActuales = grupo.imagenes;
+      indiceActual = grupo.indice;
       posicionScroll = { x: window.scrollX, y: window.scrollY };
-      imagenAmpliada.src = enlace.href;
-      imagenAmpliada.alt = imagen.alt;
+      actualizarImagen();
       dialogo.showModal();
       btnCerrar.focus({ preventScroll: true });
       restaurarScroll();
+    }
+
+    function cerrarDialogo() {
+      if (dialogo.open) { dialogo.close(); }
+    }
+
+    document.querySelectorAll(
+      '.media-introduccion img, .imagen-card-instalaciones, .img-galeria'
+    ).forEach(function (imagen) {
+      imagen.tabIndex = 0;
+      imagen.setAttribute('role', 'button');
+      imagen.setAttribute('aria-label', 'Ampliar imagen: ' + imagen.alt);
     });
 
+    document.addEventListener('click', function (evento) {
+      var imagen = evento.target.closest(
+        '.media-introduccion img, .card-salon img, .imagen-card-instalaciones, .img-galeria'
+      );
+      if (!imagen) { return; }
+
+      evento.preventDefault();
+      abrirImagen(imagen);
+    });
+
+    document.addEventListener('keydown', function (evento) {
+      var imagen = evento.target.closest(
+        '.media-introduccion img, .imagen-card-instalaciones, .img-galeria'
+      );
+      if (!imagen || (evento.key !== 'Enter' && evento.key !== ' ')) { return; }
+      evento.preventDefault();
+      abrirImagen(imagen);
+    });
+
+    btnAnterior.addEventListener('click', anterior);
+    btnSiguiente.addEventListener('click', siguiente);
     btnCerrar.addEventListener('click', function () {
       cerrarDialogo();
     });
+
+    agregarInteraccion(dialogo, anterior, siguiente);
 
     dialogo.addEventListener('keydown', function (evento) {
       if (evento.key === 'Escape') {
         evento.preventDefault();
         cerrarDialogo();
       }
+    });
+
+    dialogo.addEventListener('cancel', function (evento) {
+      evento.preventDefault();
+      cerrarDialogo();
     });
 
     dialogo.addEventListener('click', function (evento) {
@@ -269,6 +353,8 @@
     dialogo.addEventListener('close', function () {
       restaurarScroll();
       posicionScroll = null;
+      imagenesActuales = [];
+      indiceActual = 0;
       imagenAmpliada.removeAttribute('src');
       imagenAmpliada.alt = '';
     });
@@ -277,7 +363,7 @@
   function animarIntroduccion() {
     var seccion = document.querySelector('.seccion-introduccion');
     var elementos = seccion ? Array.prototype.slice.call(seccion.querySelectorAll(
-      '.introduccion h2, .introduccion p, .media-introduccion .img-lateral-seccion, .media-introduccion .img-secundaria-introduccion'
+      '.introduccion .eyebrow-seccion, .introduccion h2, .introduccion p, .media-introduccion .img-lateral-seccion, .media-introduccion .img-secundaria-introduccion'
     )) : [];
     var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -303,8 +389,15 @@
     var tarjetas = '.card-quienes-somos, .card-instalaciones';
     var contenedoresTarjetas = tarjetas + ', .card-salon, .card-detalle-salon';
     var elementos = Array.prototype.slice.call(document.querySelectorAll(
-      'main > section:not(.hero):not(.seccion-introduccion) h2, main > section:not(.hero):not(.seccion-introduccion) h3, main > section:not(.hero):not(.seccion-introduccion) p, ' +
-      tarjetas + ', main > section.seccion-salon .items-comodidades-salon'
+      '.encabezado > .logo, .encabezado > .titulo-navbar, .encabezado .nav-bar .icono-menu, ' +
+      '.hero .img-hero, .hero .hero-content .titulo-hero, .hero .hero-content .subtitulo-hero, .hero .hero-bottom .cta-scroll, ' +
+      'main > section:not(.hero):not(.seccion-introduccion) .eyebrow-seccion, main > section:not(.hero):not(.seccion-introduccion) h2, ' +
+      'main > section:not(.hero):not(.seccion-introduccion) h3, main > section:not(.hero):not(.seccion-introduccion) p, ' +
+      tarjetas + ', main > section.seccion-salon .items-comodidades-salon, ' +
+      'main > section.seccion-introduccion .historia-institucion, main > section.seccion-introduccion .pilar-introduccion, ' +
+      'main > section.seccion-ubicacion .mapa-ubicacion, main > section.seccion-formulario .img-cuestionario, ' +
+      'main > section.seccion-formulario form, .footer > .redes-footer, .footer > .menu-footer, ' +
+      '.footer > .contacto-footer, .footer > .copyright'
     )).filter(function (elemento) {
       return elemento.matches(tarjetas) || !elemento.closest(contenedoresTarjetas);
     });
@@ -379,5 +472,6 @@
   animarTitulosYDescripciones();
   animarTarjetasDeCarrusel('.carrusel-salon', '.card-salon');
   animarTarjetasDeCarrusel('.carrusel-detalles-salon', '.card-detalle-salon');
+  animarTarjetasDeCarrusel('.carrusel-galeria', 'li');
   animarCardsDetallesSalon();
 })();

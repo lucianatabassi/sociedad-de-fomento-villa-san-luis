@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/carruseles.js" defer></script>
   <script src="js/menu.js" defer></script>
+  <script src="js/contactos-flotantes.js" defer></script>
 </head>
 <body>
 
@@ -185,7 +186,9 @@
         <p class="instruccion-desliza-salon">Desliza para ver más</p>
         <dialog class="modal-imagen-salon" aria-label="Imagen ampliada del salón">
           <button class="cerrar-modal-salon" type="button" aria-label="Cerrar imagen">&times;</button>
+          <button class="imagen-modal-anterior" type="button" aria-label="Ver imagen anterior">&lsaquo;</button>
           <img class="imagen-ampliada-salon" alt="">
+          <button class="imagen-modal-siguiente" type="button" aria-label="Ver imagen siguiente">&rsaquo;</button>
         </dialog>
       </div>
     </section>
@@ -362,6 +365,30 @@
     </section>
 
   </main>
+
+  <aside class="contactos-flotantes" aria-label="Accesos rápidos de contacto">
+    <div class="grupo-contacto-whatsapp">
+      <button class="boton-contacto-flotante boton-whatsapp-flotante" type="button" aria-label="WhatsApp" aria-expanded="false" aria-controls="opciones-whatsapp">
+        <img src="img/icono-whatsapp.png" alt="" width="22" height="22">
+      </button>
+      <div class="opciones-whatsapp" id="opciones-whatsapp">
+        <a href="https://wa.me/540000000000" target="_blank" rel="noopener noreferrer">
+          <img src="img/icono-whatsapp.png" alt="" width="22" height="22">
+          <span>WhatsApp 1</span>
+        </a>
+        <a href="https://wa.me/540000000000" target="_blank" rel="noopener noreferrer">
+          <img src="img/icono-whatsapp.png" alt="" width="22" height="22">
+          <span>WhatsApp 2</span>
+        </a>
+      </div>
+    </div>
+    <a class="boton-contacto-flotante boton-instagram-flotante" href="https://www.instagram.com/" aria-label="Instagram">
+      <img src="img/ig-lateral.png" alt="" width="22" height="22">
+    </a>
+    <a class="boton-contacto-flotante boton-correo-flotante" href="mailto:contacto@ejemplo.com" aria-label="Correo electrónico">
+      <img src="img/mail-lateral.png" alt="" width="22" height="22">
+    </a>
+  </aside>
 
   <!-- FOOTER -->
   <footer class="footer">

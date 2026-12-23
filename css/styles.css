@@ -8,6 +8,8 @@
   --color-texto-variante1: #54382D;
   --color-texto-variante2: #80685F;
   --color-boton-hover: #74B9F5;
+  --color-whatsapp: #43A047;
+  --color-instagram: #8F3D46;
   --color-neutro: #DFDFDF;
   --color-fondo: #EBEBE0;
   --color-fondo-salon: linear-gradient(135deg, #6E1E26 0%, #361110 39%, #2A1207 58%, #0A0808 100%);
@@ -818,6 +820,7 @@ main > section.seccion-quienes-somos {
 .contenedor-quienes-somos {
   display: grid;
   grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
   gap: var(--espacio-cards-quienes-somos-tablet-mobile);
 }
 
@@ -999,14 +1002,22 @@ main > section.seccion-salon .instruccion-desliza-salon {
 main > section.seccion-salon .modal-imagen-salon {
   position: fixed;
   inset: 0;
-  width: fit-content;
-  max-width: 94vw;
-  max-height: 94vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100vw, 1280px);
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
   margin: auto;
-  padding: 48px 0 0;
+  padding: 56px 56px 16px;
   overflow: visible;
   border: 0;
   background: transparent;
+}
+
+main > section.seccion-salon .modal-imagen-salon:not([open]) {
+  display: none;
 }
 
 main > section.seccion-salon .modal-imagen-salon::backdrop {
@@ -1014,8 +1025,9 @@ main > section.seccion-salon .modal-imagen-salon::backdrop {
 }
 
 main > section.seccion-salon .imagen-ampliada-salon {
+  display: block;
   max-width: 94vw;
-  max-height: calc(94vh - 48px);
+  max-height: calc(100vh - 72px);
   object-fit: contain;
   border-radius: 8px;
 }
@@ -1034,6 +1046,44 @@ main > section.seccion-salon .cerrar-modal-salon {
   color: var(--color-neutro);
   font-size: 28px;
   line-height: 1;
+}
+
+main > section.seccion-salon .imagen-modal-anterior,
+main > section.seccion-salon .imagen-modal-siguiente {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-neutro);
+  border-radius: 50%;
+  background: rgba(10, 8, 8, 0.75);
+  color: var(--color-neutro);
+  font-size: 36px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+main > section.seccion-salon .imagen-modal-anterior { left: 0; }
+main > section.seccion-salon .imagen-modal-siguiente { right: 0; }
+
+main > section.seccion-salon .imagen-modal-anterior[hidden],
+main > section.seccion-salon .imagen-modal-siguiente[hidden] {
+  display: none;
+}
+
+main > section.seccion-introduccion .media-introduccion img,
+main > section.seccion-instalaciones .imagen-card-instalaciones,
+main > section.seccion-galeria .img-galeria {
+  cursor: zoom-in;
+}
+
+main > section.seccion-introduccion .media-introduccion img:focus-visible,
+main > section.seccion-instalaciones .imagen-card-instalaciones:focus-visible,
+main > section.seccion-galeria .img-galeria:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
 }
 
 main > section.seccion-detalles-salon {
@@ -1700,6 +1750,117 @@ main > section.seccion-formulario button[type="submit"]:hover {
   border-top: 1px solid var(--color-texto-variante2);
 }
 
+/* ---------- Contactos flotantes ---------- */
+.contactos-flotantes {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.boton-contacto-flotante {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.boton-contacto-flotante img,
+.opciones-whatsapp img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.boton-whatsapp-flotante,
+.opciones-whatsapp a {
+  background-color: var(--color-whatsapp);
+}
+
+.boton-instagram-flotante {
+  background-color: var(--color-instagram);
+}
+
+.boton-correo-flotante {
+  background-color: var(--color-texto-variante2);
+}
+
+.grupo-contacto-whatsapp {
+  position: relative;
+}
+
+.opciones-whatsapp {
+  position: absolute;
+  right: calc(100% + 16px);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(240px, calc(100vw - 96px));
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+
+.opciones-whatsapp a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--tipo-texto);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.grupo-contacto-whatsapp.is-open .opciones-whatsapp {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+
+.boton-contacto-flotante:hover,
+.boton-contacto-flotante:focus-visible,
+.opciones-whatsapp a:hover,
+.opciones-whatsapp a:focus-visible {
+  filter: brightness(1.08);
+}
+
+.boton-contacto-flotante:hover,
+.boton-contacto-flotante:focus-visible {
+  transform: scale(1.06);
+}
+
+.boton-contacto-flotante:focus-visible,
+.opciones-whatsapp a:focus-visible {
+  outline: 2px solid var(--color-fondo);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-contacto-flotante,
+  .opciones-whatsapp {
+    transition: none;
+  }
+}
+
 /* ==========================================================================
    MOBILE Y TABLET (< 1280px)
    ========================================================================== */
@@ -1747,6 +1908,58 @@ main > section.seccion-formulario button[type="submit"]:hover {
 
   main > section.seccion-salon .card-salon {
     flex-basis: min(calc(100% - var(--margen-lateral) - 40px), 520px);
+  }
+
+  main > section.seccion-salon .contenedor-cards-salon {
+    display: flex;
+    gap: var(--espacio-imagenes-salon);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 var(--margen-lateral);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen-lateral);
+  }
+
+  main > section.seccion-salon .contenedor-cards-salon::after {
+    display: none;
+  }
+
+  main > section.seccion-salon .card-salon {
+    flex: 0 0 100%;
+  }
+
+  main > section.seccion-salon .instruccion-desliza-salon {
+    display: block;
+  }
+
+  main > section.seccion-salon .modal-imagen-salon {
+    padding: 56px 48px 16px;
+  }
+
+  main > section.seccion-salon .imagen-ampliada-salon {
+    max-width: 100%;
+    max-height: calc(100vh - 72px);
+  }
+
+  main > section.seccion-salon .imagen-modal-anterior,
+  main > section.seccion-salon .imagen-modal-siguiente {
+    width: 36px;
+    height: 36px;
+  }
+
+  .fondo-iconos-quienes-somos {
+    width: 72px;
+    height: 72px;
+    margin-top: -48px;
+  }
+
+  .iconos-card-quienes-somos {
+    width: 54px;
+    height: 54px;
+  }
+
+  main > section.seccion-ubicacion .mapa-ubicacion {
+    border-radius: 0;
   }
 
   main > section.seccion-instalaciones .card-instalaciones {
