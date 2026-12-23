@@ -234,7 +234,7 @@ body {
 
 .encabezado .titulo-navbar {
   display: block;
-  font-size: var(--titulo-pequeño);
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.1;
   text-transform: uppercase;
@@ -319,7 +319,7 @@ body {
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Mobile y tablet: links con área táctil cómoda y hover/foco visibles */
+/* Mobile y tablet: links */
 @media (max-width: 1279px) {
   .encabezado {
     padding-block: 10px;
@@ -997,15 +997,18 @@ main > section.seccion-salon .card-salon:focus-visible .img-card-salon {
 main > section.seccion-salon .modal-imagen-salon {
   position: fixed;
   inset: 0;
-  display: flex;
+  display: grid;
+  grid-template-rows: auto auto;
   align-items: center;
-  justify-content: center;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
   width: min(100vw, 1280px);
   max-width: 100vw;
   height: 100vh;
   max-height: 100vh;
   margin: auto;
-  padding: 56px 56px 16px;
+  padding: 56px 56px 24px;
   overflow: visible;
   border: 0;
   background: transparent;
@@ -1021,16 +1024,16 @@ main > section.seccion-salon .modal-imagen-salon::backdrop {
 
 main > section.seccion-salon .imagen-ampliada-salon {
   display: block;
-  max-width: 94vw;
-  max-height: calc(100vh - 72px);
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
   object-fit: contain;
   border-radius: 8px;
 }
 
 main > section.seccion-salon .cerrar-modal-salon {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 24px;
+  right: 24px;
   display: grid;
   width: 40px;
   height: 40px;
@@ -1043,29 +1046,48 @@ main > section.seccion-salon .cerrar-modal-salon {
   line-height: 1;
 }
 
-main > section.seccion-salon .imagen-modal-anterior,
-main > section.seccion-salon .imagen-modal-siguiente {
-  position: absolute;
-  top: 50%;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--color-neutro);
-  border-radius: 50%;
-  background: rgba(10, 8, 8, 0.75);
-  color: var(--color-neutro);
-  font-size: 36px;
-  line-height: 1;
-  transform: translateY(-50%);
+.controles-modal-imagen {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
 }
 
-main > section.seccion-salon .imagen-modal-anterior { left: 0; }
-main > section.seccion-salon .imagen-modal-siguiente { right: 0; }
+.boton-control-carrusel {
+  display: grid;
+  width: 50px;
+  height: 35px;
+  flex: 0 0 50px;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-control-carrusel);
+  cursor: pointer;
+  transition: filter 180ms ease, transform 180ms ease;
+}
 
-main > section.seccion-salon .imagen-modal-anterior[hidden],
-main > section.seccion-salon .imagen-modal-siguiente[hidden] {
+.boton-control-carrusel img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.boton-control-carrusel[hidden] {
   display: none;
+}
+
+.boton-control-carrusel:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton-control-carrusel:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
 }
 
 main > section.seccion-introduccion .media-introduccion img,
@@ -1108,6 +1130,13 @@ main > section.seccion-detalles-salon .card-detalle-salon {
   display: none;
 }
 
+main > section.seccion-galeria .controles-carrusel-galeria {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
 @media (max-width: 1279px) {
   .controles-carrusel {
     display: flex;
@@ -1116,41 +1145,16 @@ main > section.seccion-detalles-salon .card-detalle-salon {
     margin-top: 24px;
   }
 
-  .boton-control-carrusel {
-    display: grid;
-    width: 50px;
-    height: 35px;
-    flex: 0 0 50px;
-    place-items: center;
-    padding: 0;
-    overflow: hidden;
-    border: 0;
-    border-radius: 999px;
-    background: var(--color-control-carrusel);
-    cursor: pointer;
-    transition: filter 180ms ease, transform 180ms ease;
-  }
-
-  .boton-control-carrusel img {
-    display: block;
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-  }
-
-  .boton-control-carrusel:focus-visible {
-    outline: 2px solid var(--color-primario);
-    outline-offset: 3px;
-  }
-
-  .boton-control-carrusel:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-  }
-
   .controles-carrusel-salon .boton-control-carrusel {
     border: 1px solid var(--color-primario);
     background: var(--color-control-carrusel-salon);
+  }
+}
+
+@media (min-width: 1280px) {
+  main > section.seccion-galeria .flecha-izq-carrusel,
+  main > section.seccion-galeria .flecha-der-carrusel {
+    display: none;
   }
 }
 
@@ -1710,7 +1714,7 @@ main > section.seccion-formulario button[type="submit"]:hover {
   grid-row: 1;
   align-self: start;
   font-family: var(--tipo-titulos);
-  font-size: var(--titulo-pequeño);
+  font-size: 22px;
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--color-fondo);
@@ -1735,7 +1739,7 @@ main > section.seccion-formulario button[type="submit"]:hover {
 
 .footer .icono-instagram,
 .footer .icono-facebook {
-  width: 18px;
+  width: 30px;
   height: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -1871,6 +1875,7 @@ main > section.seccion-formulario button[type="submit"]:hover {
   display: flex;
   min-height: 48px;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   padding: 12px 20px;
   border-radius: 999px;
@@ -1982,18 +1987,12 @@ main > section.seccion-formulario button[type="submit"]:hover {
   }
 
   main > section.seccion-salon .modal-imagen-salon {
-    padding: 56px 48px 16px;
+    padding: 56px 24px 24px;
   }
 
   main > section.seccion-salon .imagen-ampliada-salon {
     max-width: 100%;
-    max-height: calc(100vh - 72px);
-  }
-
-  main > section.seccion-salon .imagen-modal-anterior,
-  main > section.seccion-salon .imagen-modal-siguiente {
-    width: 36px;
-    height: 36px;
+    max-height: calc(100vh - 150px);
   }
 
   .fondo-iconos-quienes-somos {
@@ -2414,17 +2413,8 @@ main > section.seccion-formulario button[type="submit"]:hover {
   }
 
   /* Footer */
-  .footer .icono-instagram,
-  .footer .icono-facebook {
-    width: 28px;
-  }
-
   .footer .logo-footer {
     max-width: 160px;
-  }
-
-  .footer .titulo-principal-footer {
-    font-size: var(--titulo-tarjeta);
   }
 
   .menu-footer {
@@ -2433,7 +2423,7 @@ main > section.seccion-formulario button[type="submit"]:hover {
 }
 
 /* ==========================================================================
-   Carruseles · interacción (swipe y animación de entrada)
+   Carruseles · interacción
    ========================================================================== */
 .carrusel-galeria {
   touch-action: pan-y; /* permite scroll vertical de la página; el swipe horizontal lo maneja el JS */
@@ -2460,7 +2450,7 @@ main > section.seccion-formulario button[type="submit"]:hover {
   .carrusel-entrando { animation: none; }
 }
 
-/* Carrusel de galería en mobile y tablet: desplazamiento táctil con ajuste por diapositiva */
+/* Carrusel de galería en mobile y tablet */
 @media (max-width: 1279px) {
   main > section.seccion-galeria .flecha-izq-carrusel,
   main > section.seccion-galeria .flecha-der-carrusel {

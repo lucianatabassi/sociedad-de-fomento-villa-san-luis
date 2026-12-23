@@ -26,8 +26,8 @@
         <img src="img/icono-menu.svg" alt="Abrir menú" width="24" height="24">
       </button>
       <ul id="menu-principal" class="menu-hamburguesa">
-        <li><a class="nav-link" href="#introduccion">Inicio</a></li>
-        <li><a class="nav-link" href="#quienes-somos">Sobre Nosotros</a></li>
+        <li><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li><a class="nav-link" href="#introduccion">Sobre Nosotros</a></li>
         <li><a class="nav-link" href="#salon">Salón</a></li>
         <li><a class="nav-link" href="#instalaciones">Instalaciones</a></li>
         <li><a class="nav-link" href="#galeria">Galería</a></li>
@@ -50,7 +50,7 @@
 
       <div class="hero-bottom">
         <a class="cta-scroll" href="#introduccion">
-          <span>Conocé a la institución</span>
+          <span>Conocé la institución</span>
           <img class="flecha-scroll" src="img/flecha-abajo.png" alt="" width="24" height="24">
         </a>
       </div>
@@ -110,17 +110,17 @@
         <article class="card-quienes-somos">
           <span class="fondo-iconos-quienes-somos"><img class="iconos-card-quienes-somos" src="img/icono-comunidad.png" alt="" width="60" height="60"></span>
           <h3 class="titulo-card-quienes-somos">QUIÉNES SOMOS</h3>
-          <p class="texto-card-quienes-somos">Una gran familia formada por vecinos, voluntarios y colaboradores que aportan su tiempo y esfuerzo para hacer crecer la institución.</p>
+          <p class="texto-card-quienes-somos">Una comunidad de vecinos y colaboradores que trabajan juntos para hacer crecer la institución.</p>
         </article>
         <article class="card-quienes-somos">
           <span class="fondo-iconos-quienes-somos"><img class="iconos-card-quienes-somos" src="img/icono-compromiso.png" alt="" width="60" height="60"></span>
           <h3 class="titulo-card-quienes-somos">NUESTRO COMPROMISO</h3>
-          <p class="texto-card-quienes-somos">Seguir creciendo como institución y ofrecer un espacio de encuentro y participación para todos los vecinos</p>
+          <p class="texto-card-quienes-somos">Ofrecer un espacio de encuentro y participación para toda la comunidad.</p>
         </article>
         <article class="card-quienes-somos">
           <span class="fondo-iconos-quienes-somos"><img class="iconos-card-quienes-somos" src="img/icono-sumate.png" alt="" width="60" height="60"></span>
           <h3 class="titulo-card-quienes-somos">SUMATE</h3>
-          <p class="texto-card-quienes-somos">Siempre estamos abiertos a recibir nuevas ideas y sumar propuestas que aporten al crecimiento del club y del barrio. ¡Tu iniciativa es más que bienvenida!</p>
+          <p class="texto-card-quienes-somos">Estamos abiertos a recibir nuevas ideas para seguir creciendo junto al barrio.  ¡Tu iniciativa es bienvenida!</p>
         </article>
       </div>
     </section>
@@ -193,9 +193,15 @@
         </div>
         <dialog class="modal-imagen-salon" aria-label="Imagen ampliada del salón">
           <button class="cerrar-modal-salon" type="button" aria-label="Cerrar imagen">&times;</button>
-          <button class="imagen-modal-anterior" type="button" aria-label="Ver imagen anterior">&lsaquo;</button>
           <img class="imagen-ampliada-salon" alt="">
-          <button class="imagen-modal-siguiente" type="button" aria-label="Ver imagen siguiente">&rsaquo;</button>
+          <div class="controles-modal-imagen" role="group" aria-label="Controles de imagen">
+            <button class="imagen-modal-anterior boton-control-carrusel anterior" type="button" aria-label="Ver imagen anterior">
+              <img src="img/control-izq.png" alt="">
+            </button>
+            <button class="imagen-modal-siguiente boton-control-carrusel siguiente" type="button" aria-label="Ver imagen siguiente">
+              <img src="img/control-der.png" alt="">
+            </button>
+          </div>
         </dialog>
       </div>
     </section>
@@ -211,7 +217,7 @@
           <article class="card-detalle-salon">
             <img src="img/img-parrila.jpg" alt="Parrilla del salón" loading="lazy" decoding="async">
             <span class="etiqueta-detalle-salon">Parrilla</span>
-            <p>Ideal para disfrutar de asados y encuentros.</p>
+            <p>Amplia parrilla para grandes encuentros.</p>
           </article>
           <article class="card-detalle-salon">
             <img src="img/img-baños.png" alt="Baños del salón" loading="lazy" decoding="async">
@@ -221,7 +227,7 @@
           <article class="card-detalle-salon">
             <img src="img/img-escenario.jpg" alt="Escenario del salón" loading="lazy" decoding="async">
             <span class="etiqueta-detalle-salon">Escenario</span>
-            <p>Versátil y equipado para todo tipo de eventos.</p>
+            <p>Ideal para shows, charlas y música</p>
           </article>
         </div>
         <div class="controles-carrusel controles-carrusel-detalles" role="group" aria-label="Controles de las cards del salón">
@@ -288,7 +294,7 @@
             <ul class="lista-servicios-instalacion">
               <li>Iluminación</li>
               <li>Baños femeninos y masculinos</li>
-              <li>Baños para discapacitados</li>
+              <li>Baños para personas con discapacidad</li>
             </ul>
           </div>
         </article>
@@ -355,7 +361,7 @@
       <div class="heading-secciones">
         <p class="eyebrow-seccion">¿Dónde estamos?</p>
         <h2 class="titulo-seccion" id="titulo-ubicacion">Ubicación</h2>
-        <p class="descripcion-seccion">Estamos ubicados en Villa San Luis, Florencio Varela, Buenos Aires. Sobre Av. Los Inmigrantes (Calle 1314), entre 1387 y 1379.</p>
+        <p class="descripcion-seccion">Estamos ubicados en Villa San Luis, Florencio Varela, Buenos Aires. <br/> Sobre Av. Los Inmigrantes (Calle 1314), entre 1387 y 1379.</p>
       </div>
       <div class="mapa-ubicacion">
         <iframe title="Mapa con la ubicación de la Sociedad de Fomento Villa San Luis" src="https://www.google.com/maps/embed?pb=!4v1795793139935!6m8!1m7!1sFeMvIKIMPmQKIlGHdJoBHA!2m2!1d-34.84145244477204!2d-58.2433746080773!3f146.67!4f5.439999999999998!5f0.4000000000000002" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -426,8 +432,8 @@
     <nav class="menu-footer" aria-labelledby="titulo-menu-footer">
       <h2 class="titulo-menu-footer" id="titulo-menu-footer">Menú</h2>
       <ul class="lista-footer">
-        <li><a href="#introduccion">Inicio</a></li>
-        <li><a href="#quienes-somos">Quiénes somos</a></li>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#introduccion">Sobre nosotros</a></li>
         <li><a href="#salon">Salón</a></li>
         <li><a href="#instalaciones">Instalaciones</a></li>
         <li><a href="#galeria">Galería</a></li>

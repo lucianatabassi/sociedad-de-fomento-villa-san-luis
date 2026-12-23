@@ -95,6 +95,16 @@
 
       if (!boton || !configuracion) { return; }
 
+      if (controles.classList.contains('controles-carrusel-galeria') &&
+          !window.matchMedia('(max-width: 1279px)').matches) {
+        var carruselGaleria = controles.parentElement.querySelector('.carrusel-galeria');
+        var flechaGaleria = carruselGaleria ? carruselGaleria.querySelector(
+          boton.classList.contains('siguiente') ? '.flecha-der-carrusel' : '.flecha-izq-carrusel'
+        ) : null;
+        if (flechaGaleria) { flechaGaleria.click(); }
+        return;
+      }
+
       var pista = controles.parentElement.querySelector(configuracion.pista);
       var diapositivas = pista ? Array.prototype.slice.call(pista.querySelectorAll(configuracion.diapositiva)) : [];
       if (!pista || diapositivas.length < 2) { return; }
